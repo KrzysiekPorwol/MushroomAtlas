@@ -18,10 +18,6 @@ import java.util.Set;
 
 import static org.junit.jupiter.api.Assertions.*;
 
-/**
- * Testy integracyjne - wymagają działającego PostgreSQL z bazą mushroom_atlas_test
- * (schemat z db/schema.sql). Każdy test zaczyna od pustej tabeli mushroom.
- */
 class JdbcMushroomRepositoryTest {
 
   private static final DatabaseConnection TEST_DATABASE = new DatabaseConnection(
@@ -50,8 +46,6 @@ class JdbcMushroomRepositoryTest {
     repository.add(KOZLARZ);
     repository.add(MUCHOMOR);
   }
-
-  // --- add / findByName ---
 
   @Test
   void shouldSaveAndReadBackAllFieldsOfMushroom() {
@@ -134,10 +128,6 @@ class JdbcMushroomRepositoryTest {
     assertTrue(repository.findByHymenophore(Hymenophore.TOOTHED).isEmpty());
   }
 
-  // --- helpers ---
-
-  // Mushroom.equals porównuje tylko nazwę, więc żeby sprawdzić mapowanie
-  // wiersza z bazy na obiekt, trzeba porównać każde pole osobno.
   private static void assertAllFieldsEqual(Mushroom expected, Mushroom actual) {
     assertAll(
         () -> assertEquals(expected.getName(), actual.getName()),
