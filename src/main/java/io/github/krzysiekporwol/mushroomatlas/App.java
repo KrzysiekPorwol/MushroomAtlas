@@ -1,5 +1,6 @@
 package io.github.krzysiekporwol.mushroomatlas;
 
+import io.github.krzysiekporwol.mushroomatlas.database.DatabaseConnection;
 import io.github.krzysiekporwol.mushroomatlas.exception.DatabaseException;
 import io.github.krzysiekporwol.mushroomatlas.logic.MenuLogic;
 import io.github.krzysiekporwol.mushroomatlas.logic.MushroomCreator;
@@ -16,7 +17,13 @@ public class App {
 
     System.out.println("Witaj w aplikacji atlas grzybów!\n");
 
-    MushroomRepository mushroomRepository = new JdbcMushroomRepository();
+    DatabaseConnection databaseConnection = new DatabaseConnection(
+        "jdbc:postgresql://localhost:5432/mushroom_atlas",
+        "krzysztofporwol",
+        ""
+    );
+
+    MushroomRepository mushroomRepository = new JdbcMushroomRepository(databaseConnection);
 
     Scanner scanner = new Scanner(System.in);
 

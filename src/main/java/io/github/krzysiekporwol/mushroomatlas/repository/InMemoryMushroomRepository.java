@@ -14,7 +14,6 @@ public class InMemoryMushroomRepository implements MushroomRepository {
 
   private final Set<Mushroom> mushrooms;
 
-
   public InMemoryMushroomRepository(Set<Mushroom> mushrooms) {
     this.mushrooms = new TreeSet<>(mushrooms);
   }

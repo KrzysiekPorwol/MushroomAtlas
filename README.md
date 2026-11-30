@@ -43,7 +43,8 @@ Enums with static factory methods returning `Optional`,
 PostgreSQL and JDBC (`PreparedStatement`, try-with-resources),
 Repository pattern — `MushroomRepository` interface with a JDBC and an in-memory implementation,
 Custom unchecked exceptions,
-Date and time API (`LocalDateTime`, `DateTimeFormatter`).
+Date and time API (`LocalDateTime`, `DateTimeFormatter`),
+Unit tests with JUnit 5 (parameterized tests) and EqualsVerifier.
 
 ## How to run
 
@@ -74,6 +75,19 @@ java -cp "target/classes:$(./mvnw -q dependency:build-classpath -Dmdep.outputFil
 The second part of the classpath adds the PostgreSQL JDBC driver, which Maven keeps in its local repository.
 
 The easiest way, also on Windows, is to open the project in IntelliJ IDEA (it's recognized as a Maven project) and run the `App` class — IntelliJ adds the driver to the classpath automatically.
+
+**3. Run the tests**
+
+```bash
+./mvnw test
+```
+
+Unit tests don't need the database. Integration tests of `JdbcMushroomRepository` use a separate database `mushroom_atlas_test` (never the main one) and clear its `mushroom` table before each test. Create it once:
+
+```bash
+createdb mushroom_atlas_test
+psql -d mushroom_atlas_test -f db/schema.sql
+```
 
 ---
 
@@ -122,7 +136,8 @@ Enumy ze statycznymi metodami fabrykującymi zwracającymi `Optional`,
 PostgreSQL i JDBC (`PreparedStatement`, try-with-resources),
 Wzorzec Repository — interfejs `MushroomRepository` z implementacją JDBC i w pamięci,
 Własne wyjątki unchecked,
-Daty i czas (`LocalDateTime`, `DateTimeFormatter`).
+Daty i czas (`LocalDateTime`, `DateTimeFormatter`),
+Testy jednostkowe w JUnit 5 (testy parametryzowane) i EqualsVerifier.
 
 ## Uruchomienie
 
@@ -153,3 +168,16 @@ java -cp "target/classes:$(./mvnw -q dependency:build-classpath -Dmdep.outputFil
 Druga część classpatha dokłada sterownik JDBC PostgreSQL, który Maven trzyma w swoim lokalnym repozytorium.
 
 Najprościej, także na Windowsie, otworzyć projekt w IntelliJ IDEA (zostanie rozpoznany jako projekt Mavena) i uruchomić klasę `App` — IntelliJ sam dołoży sterownik do classpatha.
+
+**3. Uruchomienie testów**
+
+```bash
+./mvnw test
+```
+
+Testy jednostkowe nie potrzebują bazy danych. Testy integracyjne `JdbcMushroomRepository` korzystają z osobnej bazy `mushroom_atlas_test` (nigdy z głównej) i przed każdym testem czyszczą jej tabelę `mushroom`. Utwórz ją raz:
+
+```bash
+createdb mushroom_atlas_test
+psql -d mushroom_atlas_test -f db/schema.sql
+```

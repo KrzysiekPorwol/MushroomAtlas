@@ -14,10 +14,16 @@ public class JdbcMushroomRepository implements MushroomRepository {
 
   private static final String UNIQUE_VIOLATION = "23505";
 
+  private final DatabaseConnection databaseConnection;
+
+  public JdbcMushroomRepository(DatabaseConnection databaseConnection) {
+    this.databaseConnection = databaseConnection;
+  }
+
   @Override
   public void add(Mushroom mushroom) {
     try (
-        Connection connection = DatabaseConnection.getConnection();
+        Connection connection = databaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(
             "INSERT INTO mushroom (name, description, edibility_id, hymenophore_id) " +
                 "VALUES (?, ?, ?, ?)"
@@ -41,7 +47,7 @@ public class JdbcMushroomRepository implements MushroomRepository {
   @Override
   public boolean remove(String name) {
     try (
-        Connection connection = DatabaseConnection.getConnection();
+        Connection connection = databaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(
             "DELETE FROM mushroom " +
                 "WHERE name = ?"
@@ -58,7 +64,7 @@ public class JdbcMushroomRepository implements MushroomRepository {
   public Set<Mushroom> getAll() {
     Set<Mushroom> mushrooms = new TreeSet<>();
     try (
-        Connection connection = DatabaseConnection.getConnection();
+        Connection connection = databaseConnection.getConnection();
         Statement statement = connection.createStatement();
         ResultSet resultSet = statement.executeQuery("SELECT * FROM mushroom");
     ) {
@@ -76,7 +82,7 @@ public class JdbcMushroomRepository implements MushroomRepository {
   public List<Mushroom> findByHymenophore(Hymenophore hymenophore) {
     List<Mushroom> mushrooms = new ArrayList<>();
     try (
-        Connection connection = DatabaseConnection.getConnection();
+        Connection connection = databaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(
             "SELECT * FROM mushroom WHERE hymenophore_id = ?"
         )
@@ -99,7 +105,7 @@ public class JdbcMushroomRepository implements MushroomRepository {
   public List<Mushroom> findByEdibility(Edibility edibility) {
     List<Mushroom> mushrooms = new ArrayList<>();
     try (
-        Connection connection = DatabaseConnection.getConnection();
+        Connection connection = databaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(
             "SELECT * FROM mushroom WHERE edibility_id = ?"
         )
@@ -121,7 +127,7 @@ public class JdbcMushroomRepository implements MushroomRepository {
   @Override
   public Optional<Mushroom> findByName(String name) {
     try (
-        Connection connection = DatabaseConnection.getConnection();
+        Connection connection = databaseConnection.getConnection();
         PreparedStatement statement = connection.prepareStatement(
             "SELECT * FROM mushroom WHERE name = ?"
         )
