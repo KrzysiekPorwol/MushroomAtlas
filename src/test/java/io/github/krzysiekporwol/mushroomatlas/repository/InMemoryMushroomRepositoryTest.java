@@ -31,8 +31,6 @@ class InMemoryMushroomRepositoryTest {
     repository = new InMemoryMushroomRepository(Set.of(BOROWIK, MUCHOMOR, KOZLARZ));
   }
 
-  // --- findByName ---
-
   @Test
   void shouldFindMushroomByNameWhenItExists() {
     assertEquals(Optional.of(MUCHOMOR), repository.findByName("muchomor"));
