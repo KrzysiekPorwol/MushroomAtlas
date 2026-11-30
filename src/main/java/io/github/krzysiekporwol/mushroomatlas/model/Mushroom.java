@@ -4,7 +4,7 @@ import io.github.krzysiekporwol.mushroomatlas.exception.InvalidMushroomDataExcep
 
 import java.util.Objects;
 
-public class Mushroom implements Comparable<Mushroom> {
+public final class Mushroom implements Comparable<Mushroom> {
 
   public static final int MIN_LENGTH = 3;
   private final String name;
@@ -47,10 +47,6 @@ public class Mushroom implements Comparable<Mushroom> {
   public Hymenophore getHymenophore() {
     return hymenophore;
   }
-
-
-
-
 
   @Override
   public boolean equals(Object o) {
