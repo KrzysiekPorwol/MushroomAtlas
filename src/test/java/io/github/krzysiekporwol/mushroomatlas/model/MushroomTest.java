@@ -8,6 +8,9 @@ import org.junit.jupiter.params.provider.MethodSource;
 import org.junit.jupiter.params.provider.ValueSource;
 import nl.jqno.equalsverifier.EqualsVerifier;
 
+import java.util.ArrayList;
+import java.util.Collections;
+import java.util.List;
 import java.util.stream.Stream;
 
 import static org.junit.jupiter.api.Assertions.*;
@@ -109,6 +112,29 @@ class MushroomTest {
     Mushroom kaniak = mushroomNamed("kaniak");
 
     assertTrue(kania.compareTo(kaniak) < 0);
+  }
+
+  @Test
+  void shouldSortMushroomsAlphabeticallyByName() {
+    List<Mushroom> mushrooms = new ArrayList<>(List.of(
+        mushroomNamed("muchomor"),
+        mushroomNamed("borowik"),
+        mushroomNamed("pieczarka"),
+        mushroomNamed("kania"),
+        mushroomNamed("kurka")
+    ));
+
+    List<Mushroom> expected = List.of(
+        mushroomNamed("borowik"),
+        mushroomNamed("kania"),
+        mushroomNamed("kurka"),
+        mushroomNamed("muchomor"),
+        mushroomNamed("pieczarka")
+    );
+
+    Collections.sort(mushrooms);
+
+    assertEquals(expected, mushrooms);
   }
 
   private static Mushroom mushroomNamed(String name) {

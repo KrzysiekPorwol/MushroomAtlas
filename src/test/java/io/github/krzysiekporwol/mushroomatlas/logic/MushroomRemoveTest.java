@@ -17,10 +17,6 @@ class MushroomRemoveTest {
   @Mock
   MushroomRepository mushroomRepository;
 
-  private MushroomRemove createWithInput(String input) {
-    return new MushroomRemove(mushroomRepository, new Scanner(input));
-  }
-
   @Test
   void shouldRemoveMushroomWhenExists() {
     when(mushroomRepository.remove("borowik")).thenReturn(true);
@@ -39,5 +35,9 @@ class MushroomRemoveTest {
     remove.removeMushroom();
 
     verify(mushroomRepository).remove("kurka");
+  }
+
+  private MushroomRemove createWithInput(String input) {
+    return new MushroomRemove(mushroomRepository, new Scanner(input));
   }
 }
